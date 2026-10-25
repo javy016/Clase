@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caso 404 · Archivo de investigaciones</title>
+    <link rel="stylesheet" href="./estilos.css" />
+  </head>
+  <body class="case-page">
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Inicio de Caso 404">
+          <span class="brand-mark">404</span>
+          <span>ARCHIVO DE CASOS</span>
+        </a>
+        <span class="header-note">MUSEO · CUADERNO DE CAMPO</span>
+      </header>
+
+      <section class="hero case-hero" aria-labelledby="caso-titulo">
+        <div class="hero-copy">
+          <span class="eyebrow" id="numero-caso">Expediente 1 de 10</span>
+          <h1 id="caso-titulo">Cargando caso...</h1>
+          <p id="caso-intro"></p>
+          <span class="status-chip" id="estado-caso"
+            >Investigación abierta</span
+          >
+          <ul class="hero-facts" aria-label="Reglas rápidas">
+            <li><strong>03</strong> <span>visitas posibles</span></li>
+            <li><strong>04</strong> <span>lugares por revisar</span></li>
+            <li><strong>01</strong> <span>acusación final</span></li>
+          </ul>
+        </div>
+        <img
+          class="hero-illustration"
+          src="./detective.png"
+          alt=""
+          width="768"
+          height="512"
+        />
+      </section>
+
+      
+
+      <section class="deck-card" aria-labelledby="baraja-titulo">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">ARCHIVO / 10 CASOS</span>
+            <h2 id="baraja-titulo">Recorrido por el archivo</h2>
+          </div>
+          <p>Juega los diez una vez; después cambia el orden.</p>
+        </div>
+        <ol
+          id="progreso-casos"
+          class="case-rail"
+          aria-label="Progreso de expedientes"
+        ></ol>
+      </section>
+
+      <div class="layout-grid">
+        <section class="card investigation" aria-labelledby="lugares-titulo">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">01 / RECONOCIMIENTO</span>
+              <h2 id="lugares-titulo">¿Por dónde empiezas?</h2>
+            </div>
+            <div class="counter">
+              <strong id="visitas">3</strong>
+              <span>visitas<br />restantes</span>
+            </div>
+          </div>
+          <p>
+            Solo puedes visitar tres lugares. Cada uno revela sus pistas una
+            vez.
+          </p>
+
+          <div class="place-grid" id="lugares">
+            <button type="button" data-lugar="sala de exposición">
+              <span aria-hidden="true">◇</span><span>Galería</span
+              ><small>Vitrinas y piezas</small>
+            </button>
+            <button type="button" data-lugar="sala de control">
+              <span aria-hidden="true">▦</span><span>Sala de control</span
+              ><small>Registros y cámaras</small>
+            </button>
+            <button type="button" data-lugar="taller">
+              <span aria-hidden="true">⚒</span><span>Taller</span
+              ><small>Herramientas y accesos</small>
+            </button>
+            <button type="button" data-lugar="archivo">
+              <span aria-hidden="true">▤</span><span>Archivo</span
+              ><small>Turnos y documentos</small>
+            </button>
+          </div>
+          <button id="expediente" class="text-button" type="button">
+            Abrir ficha del expediente <span aria-hidden="true">↗</span>
+          </button>
+        </section>
+
+        <section class="card clues" aria-labelledby="pistas-titulo">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">02 / ANOTACIONES</span>
+              <h2 id="pistas-titulo">Lo que sabemos</h2>
+            </div>
+            <span class="mini-counter" id="pistas-contador">0 de 6 pistas</span>
+          </div>
+          <ul id="pistas" class="clue-list"></ul>
+        </section>
+      </div>
+
+      <section class="card verdict" aria-labelledby="acusacion-titulo">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">03 / CONCLUSIÓN</span>
+            <h2 id="acusacion-titulo">Firma tu acusación</h2>
+          </div>
+          <p>Una sola oportunidad: persona y método.</p>
+        </div>
+        <div class="form-row">
+          <label for="sospechoso">
+            Sospechoso
+            <select id="sospechoso">
+              <option value="" disabled selected>Selecciona una persona</option>
+              <option value="Inés">Inés</option>
+              <option value="Leo">Leo</option>
+              <option value="Mara">Mara</option>
+            </select>
+          </label>
+          <label for="metodo">
+            Método
+            <select id="metodo">
+              <option value="" disabled selected>Selecciona un método</option>
+              <option value="tarjeta de mantenimiento">
+                Tarjeta de mantenimiento
+              </option>
+              <option value="fuerza">Fuerza</option>
+              <option value="acceso remoto">Acceso remoto</option>
+            </select>
+          </label>
+          <button type="button" id="acusar" class="primary-button">
+            Resolver caso <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <div class="result-panel">
+          <span class="result-label">ESTADO DE LA INVESTIGACIÓN</span>
+          <p id="resultado" role="status">Reúne pistas antes de decidir.</p>
+        </div>
+        <button id="siguiente" class="next-button" type="button" hidden>
+          Jugar otro expediente <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <aside id="expediente-alterno" class="card" hidden>
+        <span class="eyebrow">FICHA DEL EXPEDIENTE</span>
+        <h2 id="expediente-alterno-titulo"></h2>
+        <p id="expediente-alterno-texto"></p>
+      </aside>
+
+      <footer>CASO 404 · Archivo de investigaciones</footer>
+    </main>
+    <script type="module" src="./datos.js"></script>
+    <script type="module" src="./reglas.js"></script>
+    <script type="module" src="./almacenamiento.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
