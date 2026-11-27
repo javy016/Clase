@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Guardián de Valdoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <noscript>
+    <p style="padding:1rem;background:#fee2e2;color:#991b1b;text-align:center;">
+      El Guardián de Valdoria necesita JavaScript activado para funcionar.
+    </p>
+  </noscript>
+
+  <div id="pantalla-inicio">
+    <div class="inicio-izquierda">
+      <div class="texto-fondo"><h2>Tu guardia empieza aquí</h2></div>
+    </div>
+    <div class="inicio-derecha">
+      <div class="inicio-contenido">
+        <div class="adorno">❦</div>
+        <small class="subtitulo">EL GUARDIÁN DE</small>
+        <h1>VALDORIA</h1>
+        <p class="descripcion">Veinte rostros llamarán a tus puertas. Sus historias pondrán a prueba tu juicio. ¿Qué villa surgirá de tus decisiones?</p>
+        <div class="etiquetas">
+          <span>20 VISITANTES</span>
+          <span>5 PULSOS DE VIDA</span>
+        </div>
+        <div class="caja-acciones-inicio">
+          <span class="etiqueta-secundaria">UNA AVENTURA NARRATIVA</span>
+          <h2>Tu guardia comienza</h2>
+          <p>Conoce a los viajeros, descubre sus pistas y decide quién puede entrar. Dentro de las murallas nacerán oficios, amistades, amores... y conflictos.</p>
+
+          <a href="#" id="btn-nueva-inicio" class="btn btn-dorado btn-bloque">Nueva guardia</a>
+          <a href="#" id="btn-continuar-inicio" class="btn btn-verde btn-bloque">Continuar guardia</a>
+          <a href="instrucciones.html" class="btn btn-inicio-gris btn-bloque">Instrucciones</a>
+        </div>
+        <div class="footer-inicio">
+          <div><strong>9</strong><br><small>linajes</small></div>
+          <div><strong>20</strong><br><small>decisiones</small></div>
+          <div><strong>∞</strong><br><small>historias</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-inicio-nueva" class="modal-fondo oculto">
+    <div class="modal-caja modal-azul">
+      <div class="modal-icono">⚠</div>
+      <h2>Partida en curso</h2>
+      <p>Ya tienes una guardia activa. Si decides empezar una nueva, perderás todo el progreso de tu partida actual.</p>
+      <div class="modal-botones">
+        <button id="btn-cancelar-inicio" class="btn btn-verde-claro">Continuar partida en desarrollo</button>
+        <button id="btn-confirmar-inicio" class="btn btn-rojo-sangre">Iniciar nueva partida</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="juego" class="oculto">
+    <header id="cabecera">
+      <a href="#" id="btn-volver-inicio" class="logo">
+        <span class="icono-logo">V</span>
+        <div class="texto-logo">
+          <small>EL GUARDIÁN DE</small>
+          <strong>VALDORIA</strong>
+        </div>
+      </a>
+      <nav class="menu-pestanas" id="menu-principal">
+        <button id="tab-puerta" class="tab-btn activo">LA PUERTA</button>
+        <button id="tab-habitantes" class="tab-btn">HABITANTES</button>
+        <button id="tab-relaciones" class="tab-btn">RELACIONES</button>
+        <button id="tab-diario" class="tab-btn">DIARIO</button>
+      </nav>
+      <div class="cabecera-acciones">
+        <span id="texto-turno">GUARDIA EN CURSO · TURNO <span id="turno-header">1</span> / 20</span>
+      </div>
+    </header>
+
+    <main>
+      <div id="vista-puerta" class="vista activa">
+        <section class="barra-stats-superior">
+          <div class="stat-caja"><span>MORAL</span><strong><span id="moral">60</span> / 100</strong><div class="barra"><div id="barra-moral" class="relleno" style="background: #6ba36d;"></div></div></div>
+          <div class="stat-caja"><span>SEGURIDAD</span><strong><span id="seguridad">60</span> / 100</strong><div class="barra"><div id="barra-seguridad" class="relleno" style="background: #5b8fa8;"></div></div></div>
+          <div class="stat-caja"><span>PROSPERIDAD</span><strong><span id="prosperidad">40</span> / 100</strong><div class="barra"><div id="barra-prosperidad" class="relleno" style="background: #cba86c;"></div></div></div>
+          <div class="stat-caja"><span>HABITANTES</span><strong id="header-habitantes">0</strong></div>
+        </section>
+
+        <div class="titulo-juego">
+          <h1>¿Quién llama a las puertas?</h1>
+          <p>Escucha su historia, descubre una pista y decide su destino.</p>
+        </div>
+
+        <div class="contenedor-juego">
+          <section id="ficha" class="panel-ficha"></section>
+          <section id="centro-acciones" class="panel-ficha">
+            <div id="panel-pistas" class="caja-panel" style="margin-bottom: 2rem;">
+              <h3>Pistas del visitante</h3>
+              <div id="contenido-pistas"></div>
+            </div>
+            <div id="acciones">
+              <button id="interrogar" class="btn btn-azul">Interrogar</button>
+              <button id="pasar" class="btn btn-verde">Dejar pasar</button>
+              <button id="rechazar" class="btn btn-rojo">Rechazar</button>
+            </div>
+            <p id="aviso" role="alert"></p>
+          </section>
+
+          <aside id="panel-derecho">
+            <div class="caja-panel">
+              <h3>El deber del guardián</h3>
+              <div class="caja-info"><strong>Tu objetivo</strong><p>Protege la villa sin cerrar las puertas a quienes podrían hacerla prosperar.</p></div>
+              <div class="caja-info"><strong>Cada decisión cuenta</strong><p>Interroga para contrastar referencias, detectar contradicciones y distinguir una mala primera impresión de un peligro real.</p></div>
+              <div class="caja-info"><strong>Vida de la villa</strong><p>Tras cada cuatro visitantes descubrirás lo que ocurre entre los residentes.</p></div>
+              <div style="margin-top: 1.5rem; border-top: 1px solid var(--borde); padding-top: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <span id="etiqueta-turno-pulso" class="etiqueta-turno-pulso">Turno 1 / 20</span>
+                </div>
+                <p id="texto-pulso" style="font-size: 0.85rem; color: var(--texto-claro); margin-bottom: 0.5rem;">Quedan 4 decisiones para el siguiente pulso.</p>
+                <div id="circulos-pulso" class="contenedor-circulos" style="margin-bottom: 0.5rem;"></div>
+                <div id="circulos-totales" class="contenedor-circulos"></div>
+              </div>
+            </div>
+            <div class="panel-residentes">
+              <h3>Residentes</h3>
+              <ul id="listaResidentesidentes"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="vista-habitantes" class="vista oculto">
+        <div class="titulo-juego"><h1>Habitantes de Valdoria</h1></div>
+        <div class="grid-habitantes" id="contenedor-habitantes"></div>
+      </div>
+
+      <div id="vista-relaciones" class="vista oculto">
+        <div class="titulo-juego"><h1>Amistades y romances</h1></div>
+        <div class="contenedor-relaciones">
+          <div class="caja-panel"><h3>Amistades</h3><ul id="lista-amistades" class="lista-relaciones"></ul></div>
+          <div class="caja-panel"><h3>Rivalidades</h3><ul id="lista-rivalidades" class="lista-relaciones"></ul></div>
+        </div>
+      </div>
+
+      <div id="vista-diario" class="vista oculto">
+        <div class="titulo-juego"><h1>Diario de Valdoria</h1></div>
+        <div class="contenedor-diario">
+          <div class="diario-izquierda">
+            <div class="caja-panel">
+              <div class="diario-cabecera-lista"><small>REGISTRO CRONOLÓGICO</small><span id="diario-contador">0 acontecimientos</span></div>
+              <ul id="lista-diario" class="lista-diario"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section id="vista-final" class="oculto">
+        <div class="final-header">
+          <div class="final-header-texto">
+            <small>LA GUARDIA HA TERMINADO · TURNO <span id="final-turno">20</span> DE 20</small>
+            <h1 id="titulo-final">El destino de Valdoria</h1>
+            <p id="subtitulo-final">Tu legado perdurará.</p>
+          </div>
+          <span id="final-badge" class="etiqueta-final">Villa colapsada</span>
+        </div>
+        <div class="final-contenido">
+          <div class="final-derecha">
+            <div class="caja-panel" style="margin-bottom: 2rem;">
+              <small>TU LEGADO</small>
+              <h2>Unas puertas, muchas historias</h2>
+              <div class="final-stats-grid">
+                <div><strong id="final-admitidos">0</strong><br><small>ADMITIDOS</small></div>
+                <div><strong>0</strong><br><small>RECHAZADOS</small></div>
+                <div><strong>0</strong><br><small>FALLECIMIENTOS</small></div>
+              </div>
+              <div class="final-stats-barras">
+                <div class="stat-caja"><span>MORAL</span><strong><span id="final-moral">0</span> / 100</strong><div class="barra"><div class="relleno" id="final-barra-moral" style="background: #6ba36d;"></div></div></div>
+                <div class="stat-caja"><span>SEGURIDAD</span><strong><span id="final-seguridad">0</span> / 100</strong><div class="barra"><div class="relleno" id="final-barra-seguridad" style="background: #5b8fa8;"></div></div></div>
+                <div class="stat-caja"><span>PROSPERIDAD</span><strong><span id="final-prosperidad">0</span> / 100</strong><div class="barra"><div class="relleno" id="final-barra-prosperidad" style="background: #cba86c;"></div></div></div>
+              </div>
+              <div class="final-tabs">
+                <button id="btn-ver-diario-final" class="btn btn-dorado">Consultar diario</button>
+              </div>
+              <h3>LAS INTENCIONES VERDADERAS</h3>
+              <ul id="final-lista-residentes" class="final-lista-residentes"></ul>
+              <div class="final-botones">
+                <a href="#" id="btn-final-nueva" class="btn btn-dorado">Nueva partida</a>
+                <a href="#" id="btn-final-inicio" class="btn btn-dorado">Volver al inicio</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-decision" class="modal-fondo oculto">
+    <div class="modal-caja decision-caja">
+      <div class="decision-etiqueta" id="decision-etiqueta">✓ DECISIÓN TOMADA</div>
+      <h2 id="decision-titulo"></h2>
+      <img id="decision-retrato" src="" alt="Retrato" class="decision-retrato">
+      <p id="decision-texto"></p>
+      <div id="decision-efectos" class="decision-efectos"></div>
+      <div id="decision-resumen-texto" style="font-size: 0.95rem; color: #4a3f32; margin-bottom: 1.5rem; font-style: italic;"></div>
+      <button id="btn-continuar-decision" class="btn btn-dorado btn-bloque" style="margin-top: 1rem;">Siguiente aldeano →</button>
+    </div>
+  </div>
+
+  <div id="modal-pulso" class="modal-fondo oculto">
+    <div class="modal-caja decision-caja">
+      <div class="decision-etiqueta" id="pulso-etiqueta" style="background-color:#e0e7ff; color:#3730a3;">✦ PULSO DE VIDA</div>
+      <h2 id="pulso-titulo">Han pasado 4 turnos</h2>
+      <p id="pulso-texto">Esto es lo que ha ocurrido tras las murallas:</p>
+      <ul id="pulso-acontecimientos" style="text-align:left; margin:1rem 0; list-style:none; font-size:0.9rem;"></ul>
+      <div id="pulso-balance" style="background:#fff8d8; padding:0.8rem; border-radius:6px; margin-top:1rem;"></div>
+      <button id="btn-continuar-pulso" class="btn btn-dorado btn-bloque" style="margin-top:1rem;">Continuar la guardia →</button>
+    </div>
+  </div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/reglas.js"></script>
+  <script src="js/almacenamiento.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
