@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>FEEDLAB · Comunidad</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="FEEDLAB, inicio">feed<span>lab</span><i>.</i></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button class="active" type="button" data-view="inicio">Inicio</button>
+      <button type="button" data-view="para-ti">Para ti</button>
+      <button type="button" data-view="cuenta">Cuenta</button>
+    </nav>
+    <div class="top-actions"><span id="user-name-indicator" class="user-name-indicator" hidden></span></div>
+  </header>
+
+  <main id="inicio" class="page-shell">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow">FEEDLAB · RED SOCIAL DE CLASE</p>
+        <h1>Tu espacio para <br>opinar, debatir y conectar</h1>
+        <p class="intro-text">Lo que todos van a comentar mañana, hoy empieza en FeedLab.</p>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside id="stats-sidebar" class="left-sidebar" aria-label="Estadísticas">
+        <div class="sidebar-heading">
+          <div><p class="eyebrow">Datos del feed</p><h2>Estadísticas</h2></div>
+          <button id="stats-close" class="stats-arrow" type="button" aria-label="Ocultar estadísticas" title="Ocultar estadísticas"><span aria-hidden="true">‹</span></button>
+        </div>
+        <div id="stats" class="stats-content">
+          <p class="stats-placeholder">Las estadísticas aparecerán al cargar las publicaciones.</p>
+        </div>
+      </aside>
+
+      <section class="feed-column">
+        <div class="feed-toolbar">
+          <div class="feed-heading">
+            <button id="stats-open" class="stats-open" type="button" aria-controls="stats-sidebar" aria-expanded="true">
+              <span aria-hidden="true">›</span> Mostrar estadísticas
+            </button>
+            <div><p class="eyebrow">Explorar</p><h2 id="feed-title">Publicaciones</h2></div>
+          </div>
+          <span id="feed-status" class="feed-status" role="status">Cargando publicaciones…</span>
+        </div>
+        <section id="feed" class="feed-panel" aria-labelledby="feed-title">
+          <div class="controls">
+            <label class="search-control"><span>Buscar</span><input id="search" type="search" placeholder="¿Qué autor o contenido te interesa?" autocomplete="off"></label>
+            <label><span>Temática</span><select id="topic"><option value="">Todas</option></select></label>
+            <label><span>Ordenar</span><select id="order"><option value="recent">Más recientes</option><option value="popular">Más populares</option><option value="for-you">Para ti</option></select></label>
+          </div>
+          <div id="posts" class="posts-list">
+            <article class="empty-card"><p>Las publicaciones se mostrarán aquí.</p></article>
+          </div>
+          <button id="show-more" class="show-more" type="button">Mostrar más publicaciones <span aria-hidden="true">↓</span></button>
+        </section>
+
+        <section id="para-ti" class="for-you-section view-hidden">
+          <div class="section-title"><p class="eyebrow">Explorar</p><h2>Para ti</h2></div>
+          <div id="recommendations" class="posts-list"></div>
+          <button id="recommendations-more" class="show-more" type="button">Mostrar más publicaciones</button>
+          <p id="recommendations-more-status" class="recommendations-more-status" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <aside class="right-sidebar" aria-label="Crear publicación">
+        <section id="crear-post-panel" class="create-panel">
+          <div class="create-heading"><span class="create-icon">＋</span><div><p class="eyebrow">Publicar</p><h2>Crear publicación</h2></div></div>
+          <form id="create-post-form">
+            <label for="new-post-content">Nueva publicación</label>
+            <textarea id="new-post-content" name="content" placeholder="¿Qué quieres compartir?" minlength="3" maxlength="500" required rows="6"></textarea>
+            <div class="field-count">Hasta 500 caracteres</div>
+            <label for="new-post-topic">Intereses</label>
+            <select id="new-post-topic" name="topic" required><option value="">Selecciona una temática</option></select>
+            <button id="create-post-button" class="publish-button" type="submit">Publicar</button>
+            <p id="create-post-status" class="form-status" role="status"></p>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <section id="cuenta-view" class="account-view view-hidden">
+    <div class="account-layout">
+      <section id="auth-flip-card" class="auth-flip-card">
+        <div class="auth-flip-inner">
+          <div class="auth-face auth-face-login">
+            <div class="login-intro"><p class="eyebrow">BIENVENIDO A FEEDLAB</p><h2>Iniciar sesión</h2></div>
+            <form id="login-form" class="auth-form">
+              <label>Correo electrónico<input name="email" type="email" autocomplete="username" placeholder="nombre@gmail.com" required></label>
+              <label>Contraseña<input name="password" type="password" autocomplete="current-password" placeholder="Password" required></label>
+              <button class="publish-button" type="submit">Iniciar sesión</button>
+            </form>
+            <p class="auth-switch-copy">¿Todavía no tienes cuenta?</p>
+            <button class="auth-switch-button" type="button" data-auth-flip="register">Crear una cuenta</button>
+          </div>
+          <div class="auth-face auth-face-register">
+            <div class="login-intro"><p class="eyebrow">ÚNETE A FEEDLAB</p><h2>Crear cuenta</h2></div>
+            <form id="register-form" class="auth-form register-form">
+              <label>Nombre<input name="displayName" autocomplete="name" placeholder="Tu nombre" required minlength="2"></label>
+              <label>Correo electrónico<input name="email" type="email" autocomplete="email" placeholder="nombre@gmail.com" required></label>
+              <label>Contraseña<input name="password" type="password" autocomplete="new-password" placeholder="Password" required minlength="10"></label>
+              <button class="register-button" type="submit">Crear cuenta</button>
+            </form>
+            <p class="auth-switch-copy">¿Ya tienes una cuenta?</p>
+            <button class="auth-switch-button" type="button" data-auth-flip="login">Iniciar sesión</button>
+          </div>
+        </div>
+        <button id="logout-button" class="logout-button account-logout" type="button" style="display:none">Cerrar sesión</button>
+      </section>
+    </div>
+  </section>
+
+  <dialog id="post-dialog" class="post-dialog">
+    <article class="dialog-content">
+      <header class="dialog-header"><h3 id="dialog-author"></h3><button id="dialog-close-btn" class="icon-button" type="button" aria-label="Cerrar">×</button></header>
+      <p id="dialog-body"></p>
+      <footer class="dialog-footer"><span id="dialog-topic" class="badge"></span><span id="dialog-meta"></span></footer>
+    </article>
+  </dialog>
+
+  <footer class="site-footer"><span class="brand">feed<span>lab</span><i>.</i></span><span>Javier Collado Vinagre - DAW</span></footer>
+
+  <script>
+    (() => {
+      const navButtons = [...document.querySelectorAll('.main-nav [data-view]')];
+      const showView = name => {
+        document.querySelector('#inicio').classList.toggle('view-hidden', name === 'cuenta');
+        document.querySelector('.intro').classList.toggle('view-hidden', name !== 'inicio');
+        document.querySelector('.feed-toolbar').classList.toggle('view-hidden', name !== 'inicio');
+        document.querySelector('#cuenta-view').classList.toggle('view-hidden', name !== 'cuenta');
+        document.querySelector('#feed').classList.toggle('view-hidden', name !== 'inicio');
+        document.querySelector('#para-ti').classList.toggle('view-hidden', name !== 'para-ti');
+        navButtons.forEach(button => {
+          const active = button.dataset.view === name;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-current', active ? 'page' : 'false');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+      navButtons.forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
+      document.querySelectorAll('[data-auth-flip]').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelector('#auth-flip-card')?.classList.toggle('is-flipped', button.dataset.authFlip === 'register');
+        });
+      });
+      const statsClose = document.querySelector('#stats-close');
+      const statsOpen = document.querySelector('#stats-open');
+      const setStatsCollapsed = collapsed => {
+        document.body.classList.toggle('stats-hidden', collapsed);
+        statsClose?.setAttribute('aria-expanded', String(!collapsed));
+        statsOpen?.setAttribute('aria-expanded', String(!collapsed));
+        statsOpen?.setAttribute('aria-label', 'Mostrar estadísticas');
+      };
+      statsClose?.setAttribute('aria-controls', 'stats-sidebar');
+      statsClose?.setAttribute('aria-expanded', 'true');
+      statsClose?.addEventListener('click', () => setStatsCollapsed(true));
+      statsOpen?.addEventListener('click', () => setStatsCollapsed(false));
+      window.feedlabShowView = showView;
+    })();
+  </script>
+</body>
+</html>

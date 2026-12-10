@@ -1,0 +1,16 @@
+{
+  "name": "feedlab-inicio",
+  "version": "1.0.0",
+  "description": "Abre esta carpeta con un servidor local. Por ejemplo, desde la carpeta del proyecto: `npx serve .` y visita la dirección que muestre la consola. No abras `index.html` directamente con `file://`, ya que utiliza módulos ES y peticiones HTTP.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
